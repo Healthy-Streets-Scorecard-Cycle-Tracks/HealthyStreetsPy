@@ -3,7 +3,7 @@ import os
 from typing import Optional
 
 APP_TITLE = "Healthy Streets (Shiny for Python)"
-DEFAULT_SHEET_ID = "1x2SoDAUl8cgxiIhRgwz-74qLzt1xqxzCvorcHA3XGQE"
+DEFAULT_SHEET_ID = "1dVd811KW_fGq2WwnfbOad4y7y-0JSuuXcb41JzzAbjI"
 ACCESS_SHEET_ID = "1yir2yFrlCX614XVnVbKKX-DRhojOPtKP1YQv4luMu4s"
 ACCESS_SHEET_NAME = "Access"
 ACCESS_TABLE_CACHE: Optional[object] = None
