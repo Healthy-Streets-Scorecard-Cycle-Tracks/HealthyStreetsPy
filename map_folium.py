@@ -800,7 +800,15 @@ def build_map(
     """
     m.get_root().header.add_child(Element(vml_guard))
 
-    positron = folium.TileLayer("CartoDB positron", name="Positron", control=True, show=True, API_key=positron_key)
+    positron = folium.TileLayer(
+        tiles=(
+                "https://basemaps.cartocdn.com/rastertiles/light_all/{z}/{x}/{y}.png"
+                f"?key={positron_key}"
+            ),
+        attr="&copy; <a href='https://carto.com/attributions'>CARTO</a>, &copy; <a href='https://www.openstreetmap.org/copyright'>OpenStreetMap</a> contributors",
+        name="Positron", 
+        control=True, 
+        show=True)
     positron.add_to(m)
     osm = folium.TileLayer("OpenStreetMap", name="OSM", control=True, show=False)
     osm.add_to(m)
