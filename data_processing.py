@@ -1,3 +1,4 @@
+from config import logger
 import json
 import random
 import urllib.parse
@@ -91,6 +92,19 @@ def prepare_routes_df(df: pd.DataFrame) -> pd.DataFrame:
     df = ensure_columns(df.copy())
     if "guid" not in df.columns:
         df["guid"] = [str(uuid4()) for _ in range(len(df))]
+    coords = []
+    for index, row in df.iterrows():
+        try:
+            coords.append(row_to_coords(row))
+        except Exception:
+            logger.exception(
+                "Invalid route geometry: dataframe_index=%s, sheet_row=%s, "
+                "id=%r, guid=%r, name=%r, text_coords=%r, geometry=%r",
+                index, index + 2,
+                row.get("id"), row.get("guid"), row.get("name"),
+                row.get("text_coords"), row.get("geometry", row.get("Geometry")),
+            )
+        
     df.loc[:, "_coords"] = df.apply(row_to_coords, axis=1)
     df.loc[:, "YearBuildBeforeFlag"] = df["YearBuildBeforeFlag"].apply(normalize_bool)
     df.loc[:, "AuditedStreetView"] = df["AuditedStreetView"].apply(normalize_bool)

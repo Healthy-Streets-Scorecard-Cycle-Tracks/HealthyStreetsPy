@@ -780,6 +780,7 @@ def build_map(
     center: Tuple[float, float],
     zoom: int,
     thunder_key: Optional[str],
+    positron_key: Optional[str],
     borough_geoms: Dict[str, object],
     london_mask: Optional[object],
     selected_region: Optional[str],
@@ -799,7 +800,7 @@ def build_map(
     """
     m.get_root().header.add_child(Element(vml_guard))
 
-    positron = folium.TileLayer("CartoDB positron", name="Positron", control=True, show=True)
+    positron = folium.TileLayer("CartoDB positron", name="Positron", control=True, show=True, API_key=positron_key)
     positron.add_to(m)
     osm = folium.TileLayer("OpenStreetMap", name="OSM", control=True, show=False)
     osm.add_to(m)

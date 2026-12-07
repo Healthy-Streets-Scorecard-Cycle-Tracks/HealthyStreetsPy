@@ -56,6 +56,7 @@ def register_map_outputs(
             center,
             12,
             os.getenv("THUNDER_FOREST_KEY", ""),
+            os.getenv("POSITRON_KEY", ""),
             boroughs,
             london_mask,
             region,
